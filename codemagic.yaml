@@ -1,0 +1,26 @@
+
+workflows:
+  techly-android:
+    name: TECHLY Android APK
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+
+    scripts:
+      - name: Configure Android SDK
+        script: |
+          echo "sdk.dir=$ANDROID_SDK_ROOT" > "$CM_BUILD_DIR/local.properties"
+          yes | sdkmanager --licenses
+          sdkmanager "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Install Gradle 8.9
+        script: |
+          curl -fL https://services.gradle.org/distributions/gradle-8.9-bin.zip -o /tmp/gradle.zip
+          unzip -q /tmp/gradle.zip -d /tmp
+
+      - name: Build TECHLY APK
+        script: |
+          /tmp/gradle-8.9/bin/gradle --no-daemon :app:assembleDebug
+
+    artifacts:
+      - app/build/outputs/apk/debug/app-debug.apk
+
