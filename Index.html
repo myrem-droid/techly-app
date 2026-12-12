@@ -1,0 +1,829 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d18">
+<title>TECHLY — Tech Community</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg:#090d18;
+  --surface:#111827;
+  --surface2:#192235;
+  --text:#f4f7ff;
+  --muted:#8995aa;
+  --border:#263147;
+  --primary:#5685ff;
+  --accent:#9565ff;
+  --shadow:0 12px 35px rgba(0,0,0,.16);
+}
+
+body.light {
+  --bg:#f4f6fb;
+  --surface:#ffffff;
+  --surface2:#edf1fa;
+  --text:#172033;
+  --muted:#69758b;
+  --border:#e1e6f0;
+  --primary:#376df5;
+  --accent:#8050ed;
+  --shadow:0 10px 30px rgba(30,50,90,.07);
+}
+
+* {box-sizing:border-box;margin:0;padding:0}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:Inter, sans-serif;
+  transition:background .2s,color .2s;
+}
+
+button,input,textarea {font:inherit}
+button {cursor:pointer}
+
+.app {
+  max-width:1440px;
+  margin:auto;
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:235px minmax(0,650px) 280px;
+  gap:28px;
+  padding:0 25px;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+  position:sticky;
+  top:0;
+  height:100vh;
+  padding:30px 0;
+  border-right:1px solid var(--border);
+}
+
+.logo {
+  font-size:27px;
+  font-weight:800;
+  letter-spacing:-1.5px;
+  margin-bottom:38px;
+}
+
+.logo span {color:var(--primary)}
+
+.nav {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.nav button {
+  background:none;
+  color:var(--muted);
+  border:0;
+  padding:14px;
+  border-radius:12px;
+  text-align:left;
+  font-weight:600;
+  display:flex;
+  gap:13px;
+  align-items:center;
+}
+
+.nav button.active,
+.nav button:hover {
+  background:var(--surface2);
+  color:var(--primary);
+}
+
+.nav-icon {font-size:20px;width:23px}
+
+.create-button {
+  margin-top:25px;
+  width:90%;
+  padding:14px;
+  border:0;
+  border-radius:12px;
+  color:white;
+  font-weight:700;
+  background:linear-gradient(110deg,var(--primary),var(--accent));
+}
+
+/* MAIN */
+
+main {padding:28px 0 100px;min-width:0}
+
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:25px;
+}
+
+.page-title {font-size:24px;font-weight:800}
+
+.top-actions {display:flex;gap:10px}
+
+.icon-button {
+  width:42px;
+  height:42px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  color:var(--text);
+  background:var(--surface);
+  font-size:18px;
+}
+
+.search-box {
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:13px 16px;
+  border-radius:13px;
+  display:flex;
+  gap:10px;
+  margin-bottom:20px;
+}
+
+.search-box input {
+  background:none;
+  border:0;
+  outline:none;
+  color:var(--text);
+  width:100%;
+}
+
+.categories {
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
+  padding-bottom:15px;
+  scrollbar-width:none;
+}
+
+.category {
+  white-space:nowrap;
+  padding:9px 15px;
+  border:1px solid var(--border);
+  border-radius:30px;
+  background:var(--surface);
+  color:var(--muted);
+  font-size:12px;
+  font-weight:600;
+}
+
+.category.active {
+  background:var(--primary);
+  color:white;
+  border-color:var(--primary);
+}
+
+/* COMPOSER */
+
+.composer {
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:16px;
+  border-radius:16px;
+  margin-bottom:20px;
+  box-shadow:var(--shadow);
+}
+
+.composer-top {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.avatar {
+  width:42px;
+  height:42px;
+  flex-shrink:0;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  color:white;
+  font-weight:800;
+  background:linear-gradient(135deg,#477cff,#9c59f6);
+}
+
+.composer input {
+  background:var(--surface2);
+  border:0;
+  outline:none;
+  border-radius:25px;
+  padding:13px 17px;
+  width:100%;
+  color:var(--text);
+}
+
+.composer-actions {
+  display:flex;
+  justify-content:space-around;
+  border-top:1px solid var(--border);
+  padding-top:13px;
+  margin-top:14px;
+}
+
+.composer-actions button {
+  background:none;
+  border:0;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:600;
+}
+
+/* POSTS */
+
+.feed {display:flex;flex-direction:column;gap:17px}
+
+.post {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:18px;
+  box-shadow:var(--shadow);
+}
+
+.post-header {
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+
+.post-user {flex:1;min-width:0}
+
+.post-user strong {font-size:13px}
+.post-user small {display:block;color:var(--muted);font-size:11px;margin-top:4px}
+
+.follow {
+  border:1px solid var(--primary);
+  background:none;
+  color:var(--primary);
+  padding:7px 12px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:700;
+}
+
+.post-content {margin:16px 0}
+
+.post-content h3 {font-size:16px;margin-bottom:9px}
+.post-content p {font-size:13px;line-height:1.7;color:var(--muted)}
+
+.tag {
+  color:var(--primary);
+  font-weight:600;
+}
+
+.code-card {
+  background:#080d18;
+  border:1px solid #26364f;
+  padding:17px;
+  border-radius:12px;
+  overflow:auto;
+  color:#b7d0ff;
+  font-size:12px;
+  line-height:1.8;
+  margin-top:13px;
+}
+
+.code-label {
+  color:#8da7d4;
+  font-size:10px;
+  margin-bottom:8px;
+  display:block;
+}
+
+.post-visual {
+  height:190px;
+  border-radius:13px;
+  margin-top:13px;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(135deg,#182b52,#46327d);
+  font-size:55px;
+}
+
+.post-stats {
+  color:var(--muted);
+  font-size:11px;
+  padding-bottom:12px;
+  border-bottom:1px solid var(--border);
+}
+
+.post-actions {
+  display:flex;
+  justify-content:space-between;
+  padding-top:13px;
+}
+
+.post-actions button {
+  background:none;
+  border:0;
+  color:var(--muted);
+  font-size:12px;
+}
+
+.post-actions button.selected {color:#ff6286}
+
+/* RIGHT PANEL */
+
+.rightbar {
+  padding:30px 0;
+  position:sticky;
+  top:0;
+  height:100vh;
+}
+
+.panel {
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:17px;
+  border-radius:16px;
+  margin-bottom:17px;
+}
+
+.panel h3 {font-size:14px;margin-bottom:16px}
+
+.topic {
+  display:flex;
+  justify-content:space-between;
+  margin:14px 0;
+  font-size:12px;
+}
+
+.topic span {color:var(--muted)}
+
+.trend-number {color:var(--primary);font-weight:800}
+
+/* MODAL */
+
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.7);
+  z-index:20;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+}
+
+.modal.open {display:flex}
+
+.modal-content {
+  width:100%;
+  max-width:480px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  padding:23px;
+  border-radius:18px;
+}
+
+.modal-content h2 {margin-bottom:17px}
+
+.modal-content input,
+.modal-content textarea,
+.modal-content select {
+  width:100%;
+  padding:13px;
+  margin-bottom:12px;
+  background:var(--surface2);
+  border:1px solid var(--border);
+  border-radius:10px;
+  color:var(--text);
+  outline:none;
+}
+
+.modal-content textarea {min-height:120px;resize:vertical}
+
+.publish {
+  width:100%;
+  border:0;
+  background:linear-gradient(110deg,var(--primary),var(--accent));
+  color:white;
+  padding:14px;
+  border-radius:11px;
+  font-weight:700;
+}
+
+.close {
+  float:right;
+  border:0;
+  background:none;
+  color:var(--muted);
+  font-size:22px;
+}
+
+/* MOBILE */
+
+.mobile-nav {display:none}
+
+@media(max-width:1050px) {
+  .app {grid-template-columns:75px minmax(0,650px);gap:20px}
+  .sidebar {padding-right:10px}
+  .logo {font-size:19px}
+  .nav button {justify-content:center;padding:14px}
+  .nav button .nav-label {display:none}
+  .create-button {font-size:0;width:48px;height:48px}
+  .create-button:after {content:"+";font-size:24px}
+  .rightbar {display:none}
+}
+
+@media(max-width:650px) {
+  .app {display:block;padding:0 14px}
+  .sidebar {display:none}
+  main {padding-top:19px}
+  .page-title {font-size:21px}
+  .post {padding:15px}
+  .post-visual {height:160px}
+  .mobile-nav {
+    display:flex;
+    position:fixed;
+    z-index:10;
+    bottom:0;
+    left:0;
+    right:0;
+    height:66px;
+    justify-content:space-around;
+    align-items:center;
+    background:var(--surface);
+    border-top:1px solid var(--border);
+    padding-bottom:env(safe-area-inset-bottom);
+  }
+  .mobile-nav button {
+    border:0;
+    background:none;
+    color:var(--muted);
+    font-size:20px;
+  }
+  .mobile-nav button.active {color:var(--primary)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<aside class="sidebar">
+  <div class="logo">TECH<span>LY</span></div>
+
+  <nav class="nav">
+    <button class="active" data-page="home"><span class="nav-icon">⌂</span><span class="nav-label">Inicio</span></button>
+    <button data-page="explore"><span class="nav-icon">⌕</span><span class="nav-label">Explorar</span></button>
+    <button data-page="videos"><span class="nav-icon">▷</span><span class="nav-label">Tech Videos</span></button>
+    <button data-page="code"><span class="nav-icon">⌘</span><span class="nav-label">Código</span></button>
+    <button data-page="saved"><span class="nav-icon">♧</span><span class="nav-label">Guardados</span></button>
+    <button data-page="profile"><span class="nav-icon">◉</span><span class="nav-label">Mi perfil</span></button>
+  </nav>
+
+  <button class="create-button" onclick="openModal()">Crear publicación</button>
+</aside>
+
+<main>
+
+  <div class="topbar">
+    <div class="page-title" id="pageTitle">Inicio</div>
+    <div class="top-actions">
+      <button class="icon-button" id="themeButton" onclick="toggleTheme()">☀</button>
+      <button class="icon-button" onclick="openModal()">＋</button>
+    </div>
+  </div>
+
+  <div class="search-box">
+    <span>⌕</span>
+    <input id="searchInput" placeholder="Buscar tecnología, código, usuarios...">
+  </div>
+
+  <div class="categories">
+    <button class="category active" data-category="Todos">Para ti</button>
+    <button class="category" data-category="Programación">Programación</button>
+    <button class="category" data-category="IA">Inteligencia artificial</button>
+    <button class="category" data-category="Hardware">Hardware</button>
+    <button class="category" data-category="Desarrollo">Desarrollo</button>
+    <button class="category" data-category="Gaming">Gaming</button>
+  </div>
+
+  <section class="composer">
+    <div class="composer-top">
+      <div class="avatar">T</div>
+      <input placeholder="¿Qué estás creando hoy?" onclick="openModal()" readonly>
+    </div>
+    <div class="composer-actions">
+      <button onclick="openModal('Post')">▧ Foto / Post</button>
+      <button onclick="openModal('Código')">⌘ Código</button>
+      <button onclick="openModal('Video')">▷ Video</button>
+    </div>
+  </section>
+
+  <section class="feed" id="feed"></section>
+
+</main>
+
+<aside class="rightbar">
+
+  <div class="panel">
+    <h3>🔥 Tendencias</h3>
+    <div class="topic"><div><span>#</span> Inteligencia Artificial<br><small>IA</small></div><b class="trend-number">01</b></div>
+    <div class="topic"><div><span>#</span> JavaScript<br><small>Programación</small></div><b class="trend-number">02</b></div>
+    <div class="topic"><div><span>#</span> SetupGaming<br><small>Hardware</small></div><b class="trend-number">03</b></div>
+    <div class="topic"><div><span>#</span> WebDevelopment<br><small>Desarrollo</small></div><b class="trend-number">04</b></div>
+  </div>
+
+  <div class="panel">
+    <h3>💻 Comunidad TECHLY</h3>
+    <p style="font-size:12px;color:var(--muted);line-height:1.8">
+      Un espacio para aprender, compartir proyectos y conectar con personas apasionadas por la tecnología.
+    </p>
+  </div>
+
+  <div class="panel">
+    <h3>Acerca de TECHLY</h3>
+    <p style="font-size:11px;color:var(--muted)">TECHLY 0.1.0 · Early development</p>
+    <p style="font-size:11px;color:var(--muted);margin-top:8px">Create. Share. Connect.</p>
+  </div>
+
+</aside>
+</div>
+
+<nav class="mobile-nav">
+  <button class="active" data-page="home">⌂</button>
+  <button data-page="explore">⌕</button>
+  <button onclick="openModal()">＋</button>
+  <button data-page="videos">▷</button>
+  <button data-page="profile">◉</button>
+</nav>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal()">×</button>
+    <h2>Crear publicación</h2>
+    <input id="postTitle" placeholder="Título de tu publicación">
+    <textarea id="postText" placeholder="Comparte algo con la comunidad..."></textarea>
+    <select id="postCategory">
+      <option>Programación</option>
+      <option>IA</option>
+      <option>Hardware</option>
+      <option>Desarrollo</option>
+      <option>Gaming</option>
+    </select>
+    <button class="publish" onclick="publishPost()">Publicar en TECHLY</button>
+  </div>
+</div>
+
+<script>
+const initialPosts = [
+{
+id:1,
+user:"Alex Developer",
+handle:"@alexdev",
+avatar:"AD",
+time:"Hace 12 minutos",
+category:"Programación",
+title:"Un pequeño truco de JavaScript que deberías conocer",
+text:"Puedes utilizar optional chaining para acceder a propiedades sin provocar errores cuando un valor es null o undefined. Muy útil en proyectos reales. 🚀",
+code:"const user = { profile: { name: 'Alex' } };\\n\\nconsole.log(user?.profile?.name);",
+language:"JavaScript",
+likes:128,
+comments:14,
+visual:"",
+type:"code"
+},
+{
+id:2,
+user:"Tech Explorer",
+handle:"@techexplorer",
+avatar:"TE",
+time:"Hace 35 minutos",
+category:"IA",
+title:"La inteligencia artificial está cambiando el desarrollo",
+text:"Cada vez existen más herramientas que permiten crear prototipos, automatizar tareas y experimentar con nuevas ideas. ¿Cuál es tu herramienta favorita?",
+visual:"🤖",
+likes:86,
+comments:21,
+type:"image"
+},
+{
+id:3,
+user:"Pixel Studio",
+handle:"@pixelstudio",
+avatar:"PS",
+time:"Hace 1 hora",
+category:"Hardware",
+title:"¿Qué debe tener un setup para programar?",
+text:"No necesitas un computador de miles de dólares para comenzar. Lo importante es construir un entorno que se adapte a tus proyectos y necesidades.",
+visual:"💻",
+likes:54,
+comments:8,
+type:"image"
+}
+];
+
+let posts = [...initialPosts];
+let saved = [];
+let currentCategory = "Todos";
+let currentPage = "home";
+
+function renderPosts() {
+  const feed = document.getElementById("feed");
+  const query = document.getElementById("searchInput").value.toLowerCase();
+
+  let filtered = posts.filter(post => {
+    const categoryMatch = currentCategory === "Todos" || post.category === currentCategory;
+    const searchMatch = (post.title + " " + post.text + " " + post.user + " " + post.category).toLowerCase().includes(query);
+    const pageMatch =
+      currentPage === "home" || currentPage === "explore" ? true :
+      currentPage === "code" ? post.type === "code" :
+      currentPage === "videos" ? post.type === "video" :
+      currentPage === "saved" ? saved.includes(post.id) :
+      currentPage === "profile" ? post.user === "Tú" : true;
+
+    return categoryMatch && searchMatch && pageMatch;
+  });
+
+  feed.innerHTML = "";
+
+  if (!filtered.length) {
+    feed.innerHTML = '<div class="post" style="text-align:center;padding:35px"><h3>No encontramos publicaciones</h3><p style="color:var(--muted);margin-top:10px;font-size:13px">Prueba con otra búsqueda o categoría.</p></div>';
+    return;
+  }
+
+  filtered.forEach(post => {
+    const isSaved = saved.includes(post.id);
+
+    const visual = post.type === "code"
+      ? `<div class="code-card"><span class="code-label">${escapeHTML(post.language || "CODE")}</span><pre>${escapeHTML(post.code)}</pre></div>`
+      : post.type === "image"
+      ? `<div class="post-visual">${escapeHTML(post.visual || "⚡")}</div>`
+      : `<div class="post-visual">▶️</div>`;
+
+    const element = document.createElement("article");
+    element.className = "post";
+
+    element.innerHTML = `
+      <div class="post-header">
+        <div class="avatar">${escapeHTML(post.avatar)}</div>
+        <div class="post-user">
+          <strong>${escapeHTML(post.user)}</strong>
+          <small>${escapeHTML(post.handle)} · ${escapeHTML(post.time)}</small>
+        </div>
+        ${post.user !== "Tú" ? '<button class="follow" onclick="this.textContent=this.textContent===\'Seguir\'?\'Siguiendo\':\'Seguir\'">Seguir</button>' : ""}
+      </div>
+      <div class="post-content">
+        <h3>${escapeHTML(post.title)}</h3>
+        <p>${escapeHTML(post.text)}</p>
+        ${visual}
+        <p style="margin-top:12px"><span class="tag">#TECHLY</span> <span class="tag">#${escapeHTML(post.category.replaceAll(" ",""))}</span></p>
+      </div>
+      <div class="post-stats">${post.likes} me gusta · ${post.comments} comentarios</div>
+      <div class="post-actions">
+        <button class="${post.liked ? 'selected' : ''}" onclick="likePost(${post.id})">${post.liked ? '♥ Me gusta' : '♡ Me gusta'}</button>
+        <button onclick="commentPost()">◯ Comentar</button>
+        <button class="${isSaved ? 'selected' : ''}" onclick="savePost(${post.id})">${isSaved ? '★ Guardado' : '☆ Guardar'}</button>
+        <button onclick="sharePost(${post.id})">↗ Compartir</button>
+      </div>
+    `;
+
+    feed.appendChild(element);
+  });
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+function likePost(id) {
+  const post = posts.find(p => p.id === id);
+  if (!post) return;
+  post.liked = !post.liked;
+  post.likes += post.liked ? 1 : -1;
+  renderPosts();
+}
+
+function savePost(id) {
+  saved = saved.includes(id) ? saved.filter(x => x !== id) : [...saved,id];
+  renderPosts();
+}
+
+function commentPost() {
+  alert("Los comentarios estarán disponibles en una próxima versión.");
+}
+
+function sharePost(id) {
+  const post = posts.find(p => p.id === id);
+  if (navigator.share) {
+    navigator.share({title:post.title,text:post.text}).catch(()=>{});
+  } else {
+    navigator.clipboard?.writeText(post.title + "\\n" + post.text);
+    alert("Publicación preparada para compartir.");
+  }
+}
+
+function openModal(type) {
+  document.getElementById("modal").classList.add("open");
+  if (type === "Código") document.getElementById("postCategory").value = "Programación";
+}
+
+function closeModal() {
+  document.getElementById("modal").classList.remove("open");
+}
+
+function publishPost() {
+  const title = document.getElementById("postTitle").value.trim();
+  const text = document.getElementById("postText").value.trim();
+  const category = document.getElementById("postCategory").value;
+
+  if (!title || !text) {
+    alert("Completa el título y el contenido.");
+    return;
+  }
+
+  posts.unshift({
+    id:Date.now(),
+    user:"Tú",
+    handle:"@mi-techly",
+    avatar:"T",
+    time:"Ahora",
+    category,
+    title,
+    text,
+    likes:0,
+    comments:0,
+    type:"image",
+    visual:"✨"
+  });
+
+  document.getElementById("postTitle").value = "";
+  document.getElementById("postText").value = "";
+  currentPage = "home";
+  currentCategory = "Todos";
+  updateNavigation();
+  renderPosts();
+  closeModal();
+}
+
+function toggleTheme() {
+  document.body.classList.toggle("light");
+  const light = document.body.classList.contains("light");
+  document.getElementById("themeButton").textContent = light ? "☾" : "☀";
+  localStorage.setItem("techly-theme",light ? "light" : "dark");
+}
+
+function updateNavigation() {
+  document.querySelectorAll("[data-page]").forEach(button => {
+    button.classList.toggle("active",button.dataset.page === currentPage);
+  });
+
+  const titles = {
+    home:"Inicio",
+    explore:"Explorar",
+    videos:"Tech Videos",
+    code:"Código",
+    saved:"Guardados",
+    profile:"Mi perfil"
+  };
+
+  document.getElementById("pageTitle").textContent = titles[currentPage] || "TECHLY";
+}
+
+document.querySelectorAll("[data-page]").forEach(button => {
+  button.addEventListener("click",() => {
+    currentPage = button.dataset.page;
+    updateNavigation();
+    renderPosts();
+  });
+});
+
+document.querySelectorAll("[data-category]").forEach(button => {
+  button.addEventListener("click",() => {
+    currentCategory = button.dataset.category;
+    document.querySelectorAll("[data-category]").forEach(b => b.classList.remove("active"));
+    button.classList.add("active");
+    renderPosts();
+  });
+});
+
+document.getElementById("searchInput").addEventListener("input",renderPosts);
+
+if (localStorage.getItem("techly-theme") === "light") {
+  document.body.classList.add("light");
+  document.getElementById("themeButton").textCont ent = "(";
+
+}
+
+renderPosts(); </script>
+
+</body>
+
+</html>
